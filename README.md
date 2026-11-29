@@ -45,3 +45,34 @@ kubernetes-manifest/
 ├── screenshots/
 │
 └── .gitignore
+
+/validate_manifests
+
+## Python Kubernetes Manifest Validator
+
+This project includes a Python script that checks the Kubernetes YAML files in `manifests/`.
+
+The validator checks that:
+
+- Each file contains valid YAML.
+- Each Kubernetes resource has `apiVersion`, `kind`, and `metadata.name`.
+- Container images do not use the `latest` tag.
+
+### Run locally
+
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+python -m pip install -r requirements.txt
+python scripts/validate_manifests.py
+```
+
+The validator exits with an error if it finds an issue. GitHub Actions runs it automatically on pushes and pull requests.
+
+### Screenshots
+
+![Validator passing locally](screenshots/python-manifest-validator/01-validator-first-success.png)
+
+![GitHub Actions validation passing](screenshots/python-manifest-validator/02-github-actions-passed.png)
+
+![Pull request merged](screenshots/python-manifest-validator/03-pull-request-merged.png)
